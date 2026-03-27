@@ -1,18 +1,30 @@
-function Input({ label, type = "text", value, onChange, placeholder }) {
-  return (
-    <div className="flex flex-col gap-1">
-      <label className="text-sm font-medium text-gray-700">
-        {label}
-      </label>
-      <input
-        type={type}
-        value={value}
-        onChange={onChange}
-        placeholder={placeholder}
-        className="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-      />
-    </div>
-  );
+import { useState } from "react";
+
+function Input({ label, type, value, onChange }) {
+    const [focused, setFocused] = useState(false);
+
+    return (
+        <div style={{ marginBottom: "15px" }}>
+            <label style={{ display: "block", marginBottom: "5px", fontWeight: "bold" }}>
+                {label}
+            </label>
+            <input
+                type={type}
+                value={value}
+                onChange={onChange}
+                onFocus={() => setFocused(true)}
+                onBlur={() => setFocused(false)}
+                style={{
+                    width: "100%",
+                    padding: "10px",
+                    border: focused ? "2px solid #667eea" : "2px solid #ddd",
+                    borderRadius: "5px",
+                    fontSize: "16px",
+                    outline: "none",
+                }}
+            />
+        </div>
+    );
 }
 
 export default Input;
